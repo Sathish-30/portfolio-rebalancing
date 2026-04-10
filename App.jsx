@@ -10,10 +10,9 @@ import "./styles.css";
 export default function App() {
   const [tab, setTab] = useState("import");
   const [holdings, setHoldings] = useState(SAMPLE_HOLDINGS);
+  const [portfolioSummary, setPortfolioSummary] = useState(null);
   const [stratId, setStratId] = useState("balanced");
-  const [customAlloc, setCustomAlloc] = useState({ eq: 60, dt: 30, hg: 10, gold: 0 });
-  const [trigger, setTrigger] = useState("threshold");
-  const [threshold, setThreshold] = useState(5);
+  const [customAlloc, setCustomAlloc] = useState({ eq: 60, dt: 30, gold: 10 });
   const [newMoney, setNewMoney] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -27,7 +26,7 @@ export default function App() {
   const totalValue = useMemo(() => holdings.reduce((sum, item) => sum + item.value, 0) + Number(newMoney), [holdings, newMoney]);
 
   const catTotals = useMemo(() => {
-    const totals = { eq: 0, dt: 0, hg: 0, gold: 0, un: 0 };
+    const totals = { eq: 0, dt: 0, gold: 0, un: 0 };
     holdings.forEach((item) => { totals[item.cat] = (totals[item.cat] || 0) + item.value; });
     return totals;
   }, [holdings]);
@@ -37,27 +36,25 @@ export default function App() {
     return {
       eq: catTotals.eq / base * 100,
       dt: catTotals.dt / base * 100,
-      hg: catTotals.hg / base * 100,
       gold: catTotals.gold / base * 100,
       un: catTotals.un / base * 100,
     };
   }, [catTotals, totalValue]);
 
-  const catTargetPct = useMemo(() => ({ eq: strat.eq || 0, dt: strat.dt || 0, hg: strat.hg || 0, gold: strat.gold || 0, un: 0 }), [strat]);
+  const catTargetPct = useMemo(() => ({ eq: strat.eq || 0, dt: strat.dt || 0, gold: strat.gold || 0, un: 0 }), [strat]);
 
   const catDrift = useMemo(() => ({
     eq: catActualPct.eq - catTargetPct.eq,
     dt: catActualPct.dt - catTargetPct.dt,
-    hg: catActualPct.hg - catTargetPct.hg,
     gold: catActualPct.gold - catTargetPct.gold,
   }), [catActualPct, catTargetPct]);
 
   const maxDrift = useMemo(() => Math.max(...Object.values(catDrift).map(Math.abs)), [catDrift]);
-  const needsRebalance = maxDrift >= threshold;
+  const needsRebalance = maxDrift > 1;
 
   const trades = useMemo(() => {
     if (totalValue === 0) return [];
-    return ["eq", "dt", "hg", "gold"].map((cat) => {
+    return ["eq", "dt", "gold"].map((cat) => {
       const target = catTargetPct[cat] / 100 * totalValue;
       const actual = catTotals[cat];
       const diff = target - actual;
@@ -76,12 +73,14 @@ export default function App() {
   const handleUpload = useCallback(async (file) => {
     setErrorMessage("");
     try {
-      const parsed = await parseGrowwFile(file);
+      const result = await parseGrowwFile(file);
+      const { holdings: parsed, summary } = result;
       if (!parsed.length) {
-        setErrorMessage("No Groww holdings were detected. Upload a valid Groww CSV or XLSX file.");
+        setErrorMessage("No Groww holdings were detected. Make sure you upload the official Groww portfolio XLSX export.");
         return;
       }
       setHoldings(parsed);
+      setPortfolioSummary(summary);
       setTab("holdings");
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : String(error));
@@ -94,7 +93,7 @@ export default function App() {
     <div className="app">
       <div className="hdr">
         <div>
-          <div className="title">Groww Portfolio Rebalancer</div>
+          <div className="title">Portfolio Rebalancer</div>
           <div className="sub">Groww-only broker support</div>
         </div>
       </div>
@@ -123,6 +122,7 @@ export default function App() {
           totalValue={totalValue}
           newMoney={newMoney}
           setCat={setCat}
+          portfolioSummary={portfolioSummary}
         />
       )}
 
@@ -132,11 +132,7 @@ export default function App() {
           setStratId={setStratId}
           customAlloc={customAlloc}
           setCustomAlloc={setCustomAlloc}
-          customTotal={(customAlloc.eq || 0) + (customAlloc.dt || 0) + (customAlloc.hg || 0) + (customAlloc.gold || 0)}
-          trigger={trigger}
-          setTrigger={setTrigger}
-          threshold={threshold}
-          setThreshold={setThreshold}
+          customTotal={(customAlloc.eq || 0) + (customAlloc.dt || 0) + (customAlloc.gold || 0)}
         />
       )}
 
@@ -146,7 +142,6 @@ export default function App() {
           maxDrift={maxDrift}
           needsRebalance={needsRebalance}
           stratName={strat.name}
-          threshold={threshold}
           newMoney={newMoney}
           setNewMoney={setNewMoney}
           hasSellEquity={hasSellEquity}

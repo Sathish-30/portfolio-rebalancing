@@ -18,8 +18,19 @@ body{background:#0d0f0e;color:#e8e5dc;font-family:'DM Mono',monospace;min-height
 .drop-hint{font-size:.65rem;color:#2e3530;font-style:italic}
 .drop-zone input{display:none}
 .info-row{padding:.6rem 1rem;font-size:.67rem;color:#2e3530;border-top:1px solid #1a1e1b}
-.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;padding:1rem}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1rem}
 @media(max-width:840px){.info-grid{grid-template-columns:1fr}}
+/* ── Summary banner ── */
+.summary-banner{display:flex;align-items:stretch;background:#131614;border:1px solid #1e2420;border-radius:4px;overflow:hidden;margin-bottom:1.25rem}
+.sum-item{flex:1;padding:.85rem 1rem .7rem;min-width:0}
+.sum-divider{width:1px;background:#1e2420;flex-shrink:0}
+.sum-lbl{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#4a5248;margin-bottom:.35rem}
+.sum-val{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:#e8e5dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-pct{font-size:.75rem;font-weight:400;color:inherit}
+@media(max-width:640px){.summary-banner{flex-wrap:wrap}.sum-item{min-width:50%;border-bottom:1px solid #1e2420}.sum-divider{display:none}}
+/* ── Colour helpers ── */
+.green{color:#b8f5a0}
+.red{color:#f07070}
 .info-card{border:1px solid #1e2420;border-radius:4px;padding:.85rem}
 .info-title{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;color:#b8f5a0;margin-bottom:.3rem}
 .info-body{font-size:.67rem;color:#4a5248;line-height:1.6}
@@ -43,7 +54,6 @@ tr:hover td{background:#161a17}
 .cat-pill{font-size:.6rem;padding:.15rem .45rem;border-radius:2px;font-weight:500}
 .cat-eq{background:#0e2010;color:#70c870}
 .cat-dt{background:#100e20;color:#7070f0}
-.cat-hg{background:#1e1008;color:#f0a070}
 .cat-gold{background:#201608;color:#f5d68a}
 .cat-un{background:#1e1e1b;color:#4a5248}
 .num{text-align:right;color:#e8e5dc}
@@ -67,7 +77,6 @@ tr:hover td{background:#161a17}
 .strat-pip{font-size:.6rem;padding:.15rem .4rem;border-radius:2px}
 .pip-eq{background:#0e2010;color:#70c870}
 .pip-dt{background:#100e20;color:#7070f0}
-.pip-hg{background:#1e1008;color:#f0a070}
 .pip-gold{background:#201608;color:#f5d68a}
 .check-mark{position:absolute;top:.5rem;right:.6rem;font-size:.8rem;color:#b8f5a0}
 .custom-strat{padding:1rem;border-top:1px solid #1e2420}
@@ -76,11 +85,7 @@ tr:hover td{background:#161a17}
 .custom-row input{background:#0d0f0e;border:1px solid #2a2e2b;border-radius:2px;color:#b8f5a0;font-family:'DM Mono',monospace;font-size:.8rem;padding:.3rem .5rem;width:80px;outline:none;text-align:right}
 .custom-row input:focus{border-color:#b8f5a0}
 .custom-total{font-size:.7rem;padding:.5rem 1rem;background:#0d0f0e;color:#4a5248;border-top:1px solid #1e2420}
-.trigger-row{display:flex;gap:.5rem;padding:.75rem 1rem;border-bottom:1px solid #1e2420;flex-wrap:wrap}
-.trigger-btn{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .75rem;border-radius:2px;border:1px solid #2a2e2b;background:none;color:#4a5248;cursor:pointer;transition:all .15s}
-.trigger-btn.active{background:#1e2420;color:#b8f5a0;border-color:#3a4e38}
-.threshold-lbl{font-size:.68rem;color:#4a5248;padding:.6rem 1rem;border-bottom:1px solid #1e2420}
-.threshold-lbl b{color:#7a9978;font-weight:400}
+
 .new-money-bar{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border-bottom:1px solid #1e2420;font-size:.72rem;color:#4a5248}
 .new-money-bar input{background:#0d0f0e;border:1px solid #2a2e2b;border-radius:2px;color:#b8f5a0;font-family:'DM Mono',monospace;font-size:.78rem;padding:.28rem .5rem;width:130px;outline:none;text-align:right}
 .new-money-bar input:focus{border-color:#b8f5a0}
@@ -94,3 +99,43 @@ tr:hover td{background:#161a17}
 .tip-title{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;color:#b8f5a0;margin-bottom:.3rem}
 .tip-body{font-size:.67rem;color:#4a5248;line-height:1.6}
 .tip-body b{color:#7a9978;font-weight:400}
+
+/* ── Allocation vs Target section ── */
+.alloc-section{padding:.75rem 1rem;display:flex;flex-direction:column;gap:1rem}
+.alloc-row{display:flex;flex-direction:column;gap:.45rem}
+.alloc-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.alloc-left{display:flex;align-items:center;gap:.5rem}
+.alloc-name{font-family:'Syne',sans-serif;font-size:.83rem;font-weight:600;color:#c8c4b4}
+.drift-badge{font-size:.56rem;background:#1a1000;color:#f5d68a;padding:.1rem .35rem;border-radius:2px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #3a2800}
+.alloc-nums{display:flex;align-items:center;gap:.6rem;font-size:.68rem;white-space:nowrap}
+.alloc-actual{font-weight:600;font-size:.8rem}
+.alloc-sep{color:#2e3530}
+.bar-track{position:relative;height:6px;background:#1e2420;border-radius:3px;overflow:visible}
+.bar-actual{height:100%;border-radius:3px;min-width:2px}
+.bar-target-tick{position:absolute;top:-3px;width:2px;height:12px;background:#4a5248;border-radius:1px;transform:translateX(-50%)}
+
+/* ── Trade recommendations ── */
+.trade-col-hdr{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1.4fr;gap:.5rem;padding:.4rem 1rem;border-bottom:1px solid #1a1e1b}
+.col-label{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#2e3530}
+.col-r{text-align:right}
+.trade-row{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1.4fr;gap:.5rem;padding:.7rem 1rem;border-bottom:1px solid #1a1e1b;align-items:center}
+.trade-row:last-of-type{border-bottom:none}
+.trade-buy{background:rgba(112,200,112,.03)}
+.trade-sell{background:rgba(240,112,112,.03)}
+.trade-hold{background:transparent}
+.trade-cat,.trade-action{display:flex;align-items:center}
+.trade-num{font-size:.73rem;text-align:right;color:#e8e5dc}
+.trade-num.muted{color:#4a5248}
+.trade-num.pos{color:#70c870}
+.trade-num.neg{color:#f07070}
+
+/* ── Action badges ── */
+.act-badge{display:inline-block;font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:3px;white-space:nowrap}
+.act-buy{background:#0c2010;color:#70c870;border:1px solid #1a4020}
+.act-sell{background:#200c0c;color:#f07070;border:1px solid #401a1a}
+.act-hold{background:#1e1e1b;color:#4a5248;border:1px solid #2a2e2b}
+.hint-badge{cursor:help}
+
+/* ── Disclaimer ── */
+.disclaimer{padding:.65rem 1rem;font-size:.63rem;color:#2e3530;border-top:1px solid #1a1e1b;line-height:1.6;font-style:italic}
+

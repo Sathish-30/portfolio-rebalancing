@@ -1,4 +1,4 @@
-# Portfolio Rebalancer
+# Portfolio Drift Checker
 
 A smart, client-side web application designed specifically for **Groww** users to analyze, manage, and rebalance their mutual fund portfolios. This tool parses your official Groww XLSX portfolio export, automatically categorizes your funds, compares your current allocation to a target strategy, and provides clear, actionable trade recommendations.
 

@@ -93,7 +93,7 @@ export default function App() {
     <div className="app">
       <div className="hdr">
         <div>
-          <div className="title">Portfolio Rebalancer</div>
+          <div className="title">Portfolio Drift Checker</div>
           <div className="sub">Groww-only broker support</div>
         </div>
       </div>
